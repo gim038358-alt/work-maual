@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CNC 선반 예열 운전</title>
+<style>
+html,body{margin:0;height:100%;background:#000;font-family:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+body{display:flex;flex-direction:column;justify-content:center}
+video{width:100%;max-height:calc(100vh - 56px);background:#000;display:block}
+.l{display:flex;gap:6px;justify-content:center;padding:8px;background:#000}
+.l button{border:1.5px solid #3a4560;background:#111827;color:#fff;border-radius:999px;padding:6px 14px;font-size:15px;min-height:40px;cursor:pointer}
+.l button[aria-pressed=true]{background:#1F6FEB;border-color:#1F6FEB;font-weight:700}
+</style></head><body>
+<video id="v" controls playsinline autoplay preload="auto"></video>
+<div class="l" id="l"></div>
+<script>
+var BASE="../team1/video/", ID="cnc";
+var L=[["ko","한국어"],["en","English"],["vi","Tiếng Việt"],["zh","中文"]];
+var cur="ko";
+try{var s=localStorage.getItem("vlang");var n=(navigator.language||"ko").slice(0,2);
+cur=s||(["ko","en","vi","zh"].indexOf(n)>=0?n:"ko");}catch(e){}
+var v=document.getElementById("v"),box=document.getElementById("l");
+function load(c,keep){cur=c;try{localStorage.setItem("vlang",c)}catch(e){}
+ var t=keep?v.currentTime:0;
+ v.poster=BASE+ID+"_"+c+"_card.jpg";v.src=BASE+ID+"_"+c+".mp4";
+ if(keep)v.addEventListener("loadedmetadata",function f(){v.currentTime=t;v.removeEventListener("loadedmetadata",f)});
+ var p=v.play();if(p&&p.catch)p.catch(function(){});
+ document.documentElement.lang=c;
+ Array.prototype.forEach.call(box.children,function(b){b.setAttribute("aria-pressed",b.dataset.c===c?"true":"false")});}
+L.forEach(function(x){var b=document.createElement("button");b.type="button";b.textContent=x[1];b.dataset.c=x[0];b.onclick=function(){load(x[0],true)};box.appendChild(b)});
+load(cur,false);
+</script></body></html>
