@@ -10,7 +10,7 @@ window.UI = {
   prev: ['← 이전', '← Previous', '← Trước', '← 上一步'],
   next: ['다음 →', 'Next →', 'Sau →', '下一步 →'],
   attach: ['첨부자료', 'Attachments', 'Tài liệu đính kèm', '附件'],
-  attachXlsx: ['매뉴얼 PDF 내려받기', 'Download manual PDF', 'Tải sổ tay PDF', '下载手册 PDF'],
+  attachXlsx: ['매뉴얼 PDF 열기', 'Open manual PDF', 'Mở sổ tay PDF', '打开手册 PDF'],
   detail: ['상세보기', 'Show details', 'Xem chi tiết', '查看详情'],
   hide: ['접기', 'Hide details', 'Thu gọn', '收起'],
   fullVideo: ['전체 영상 (한국어 음성)', 'Full video (Korean voice)', 'Video đầy đủ (giọng Hàn)', '完整视频（韩语语音）'],

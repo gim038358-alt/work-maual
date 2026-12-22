@@ -103,7 +103,7 @@
     h += '<div class="fullvid' + '' + '"><video controls playsinline preload="metadata" poster="video/' + m.id + '_' + LANGS[lang].code + '_card.jpg"><source src="video/' + m.id + '_' + LANGS[lang].code + '.mp4" type="video/mp4"></video></div>';
     
     var fname = m.id + '_manual_' + LANGS[lang].code + '.pdf';
-    h += '<div class="attach"><b>📎 ' + esc(t(UI.attach)) + '</b><a href="files/' + m.id + '_' + LANGS[lang].code + '.pdf" download="' + fname + '">' + esc(t(UI.attachXlsx)) + '</a></div>';
+    h += '<div class="attach"><b>📎 ' + esc(t(UI.attach)) + '</b><a href="files/' + m.id + '_' + LANGS[lang].code + '.pdf" target="_blank" rel="noopener">' + esc(t(UI.attachXlsx)) + '</a></div>';
     h += '<button class="say" id="detBtn" aria-expanded="false">▼ ' + esc(t(UI.detail)) + '</button><div id="detail" hidden>';
     h += '<nav class="chips" aria-label="steps">';
     m.steps.forEach(function(s, i){ h += '<a href="#' + m.id + '" data-go="' + i + '">' + (i + 1) + '</a>'; });
