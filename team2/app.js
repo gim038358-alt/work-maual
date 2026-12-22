@@ -243,6 +243,11 @@
     });
     var tb = document.getElementById('tools'); tb.innerHTML = '';
     function mk(txt, lbl, fn){ var b = document.createElement('button'); b.type = 'button'; b.textContent = txt; b.setAttribute('aria-label', lbl); b.title = lbl; b.addEventListener('click', fn); tb.appendChild(b); return b; }
+    var sb = mk(window.__mute ? '🔇 ' + t(UI.soundOff) : '🔊 ' + t(UI.soundOn), t(UI.sound), function(){
+      window.__mute = !window.__mute; try { localStorage.setItem('mmute', window.__mute ? '1' : '0'); } catch(e){}
+      stopSpeech(); sb.textContent = window.__mute ? '🔇 ' + t(UI.soundOff) : '🔊 ' + t(UI.soundOn);
+      if (!window.__mute && window.__autoPlay) window.__autoPlay();
+    });
     function fs(d){ var s = Math.max(15, Math.min(26, (window.__fs || 18) + d)); window.__fs = s; document.documentElement.style.setProperty('--z', s / 18); try { localStorage.setItem('mfs', String(s)); } catch(e){} }
     mk('가−', t(UI.smaller), function(){ fs(-2); });
     mk('가＋', t(UI.larger), function(){ fs(2); });
@@ -276,6 +281,6 @@
   window.addEventListener('hashchange', function(){ route(); });
   if (window.speechSynthesis && window.speechSynthesis.getVoices) { window.speechSynthesis.getVoices(); }
   document.documentElement.lang = LANGS[lang].code;
-  try { window.__mute = false; try { localStorage.removeItem('mmute'); } catch(e0){} var _fs = +localStorage.getItem('mfs'); if (_fs) { window.__fs = _fs; document.documentElement.style.setProperty('--z', _fs / 18); } if (localStorage.getItem('mtheme') === 'dark') document.documentElement.setAttribute('data-theme','dark'); } catch(e){}
+  try { if (localStorage.getItem('mmute') === '1') window.__mute = true; var _fs = +localStorage.getItem('mfs'); if (_fs) { window.__fs = _fs; document.documentElement.style.setProperty('--z', _fs / 18); } if (localStorage.getItem('mtheme') === 'dark') document.documentElement.setAttribute('data-theme','dark'); } catch(e){}
   renderLangs(); route();
 })();
