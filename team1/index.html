@@ -8,12 +8,16 @@
 <style>
 /* SCC 디자인 가이드 No.14 (2026-11-05 확정): 밝은 회청 바탕 + 흰 메뉴 띠(아래 파란 줄 3px) + 흰 카드(그림자, 모서리 14px).
    파랑은 일반 강조, 빨강·노랑은 달성률 경고·주의에만 쓰므로 이 사이트에서는 쓰지 않는다. */
+@font-face{font-family:"SCC Sans";font-weight:400;src:url(fonts/sc400.woff2) format("woff2");unicode-range:U+2E80-2FFF,U+3000-303F,U+3400-4DBF,U+4E00-9FFF,U+FF00-FFEF;font-display:swap}
+@font-face{font-family:"SCC Sans";font-weight:700 900;src:url(fonts/sc700.woff2) format("woff2");unicode-range:U+2E80-2FFF,U+3000-303F,U+3400-4DBF,U+4E00-9FFF,U+FF00-FFEF;font-display:swap}
+@font-face{font-family:"SCC Sans";font-weight:400;src:url(fonts/kr400.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"SCC Sans";font-weight:700 900;src:url(fonts/kr700.woff2) format("woff2");font-display:swap}
 :root{
   --ink:#121A2E; --ink-2:#555F76; --paper:#F3F5FB; --card:#FFFFFF; --line:#E1E6F0;
   --accent:#1F6FEB; --accent-ink:#FFFFFF; --accent-soft:#E6EBF6; --ok:#1F6FEB;
   --warn-bg:#E6EBF6; --warn-ink:#121A2E; --shadow:0 2px 10px rgba(30,50,90,.08);
   --head-bg:#FFFFFF; --head-ink:#121A2E;
-  --font:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR","Segoe UI",system-ui,sans-serif;
+  --font:"SCC Sans","Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR","Segoe UI",system-ui,sans-serif;
   color-scheme: light;
 }
 .tools{display:flex;gap:6px;flex-wrap:wrap;padding:0 14px 8px;max-width:960px;margin:0 auto}
